@@ -3,10 +3,76 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0f151a" />
+    <meta
+      name="description"
+      content="Afinador cromático de guitarra com YIN, microfone local e gráfico de estabilidade."
+    />
     <title>Tuner YIN Lab</title>
   </head>
   <body>
-    <main id="app"><h1>Tuner YIN Lab</h1></main>
+    <header class="site-header">
+      <h1>Tuner YIN Lab</h1>
+      <p>O áudio fica no aparelho.</p>
+    </header>
+    <main>
+      <section class="panel tuner" aria-label="Afinador cromático">
+        <div class="controls">
+          <label for="tuning">Afinação</label
+          ><select id="tuning"></select>
+          <button id="microphone" type="button">Ativar microfone</button>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+        <div class="reading" data-state="idle">
+          <p class="note">
+            <span id="note">—</span><span class="octave" id="octave"></span>
+          </p>
+          <p class="status-line">
+            <span id="cents"></span
+            ><span id="status" role="status">Microfone desativado</span>
+          </p>
+          <p class="string" id="string"></p>
+        </div>
+        <div class="gauge" aria-hidden="true">
+          <div class="scale">
+            <span class="zone"></span><span class="ticks"></span
+            ><span id="needle" hidden></span>
+          </div>
+          <div class="labels">
+            <span>−50</span><span>−25</span><span>0</span><span>+25</span
+            ><span>+50</span>
+          </div>
+        </div>
+      </section>
+      <section class="panel stability" aria-labelledby="stability-title">
+        <h2 id="stability-title">Estabilidade</h2>
+        <p>Últimos 5 segundos · desvio em cents</p>
+        <div class="chart">
+          <div class="chart-y" aria-hidden="true">
+            <span>+50</span><span>+25</span><span>0</span><span>−25</span
+            ><span>−50</span>
+          </div>
+          <svg
+            role="img"
+            aria-label="Gráfico do desvio da nota ao longo dos últimos cinco segundos"
+            viewBox="0 0 1000 100"
+            preserveAspectRatio="none"
+          >
+            <path
+              class="grid"
+              d="M0 1H1000 M0 25H1000 M0 50H1000 M0 75H1000 M0 99H1000"
+              vector-effect="non-scaling-stroke"
+            />
+            <path id="trend" vector-effect="non-scaling-stroke" />
+          </svg>
+          <div class="chart-x" aria-hidden="true">
+            <span>−5 s</span><span>−4 s</span><span>−3 s</span><span>−2 s</span
+            ><span>−1 s</span><span>Agora</span>
+          </div>
+        </div>
+      </section>
+      <footer>Toque uma corda por vez. A referência é Lá4 = 440 Hz.</footer>
+    </main>
     <script type="module" src="/src/ui/main.ts"></script>
   </body>
 </html>
