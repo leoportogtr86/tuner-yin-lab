@@ -1,15 +1,13 @@
+import type { TrendPoint } from "../dsp/stability";
 import type { NoteReading } from "../dsp/note";
 import { tunings, type Tuning } from "../dsp/tunings";
 
 export type Mode = "idle" | "requesting" | "listening" | "error";
 export type Display =
-  "Afine para cima" | "Afine para baixo" | "Na faixa · segurando" | "✓ Afinado";
-export interface TrendPoint {
-  at: number;
-  cents: number;
-  midi: number;
-}
-
+  | "Abaixo · suba a afinação"
+  | "Acima · baixe a afinação"
+  | "Na faixa · segurando"
+  | "✓ Afinado";
 function element<E extends Element>(selector: string): E {
   const found = document.querySelector<E>(selector);
   if (!found) throw new Error("Elemento ausente: " + selector);
