@@ -1,1 +1,3 @@
-# tuner-yin-lab
+# Tuner YIN Lab
+
+Afinador cromático no navegador.
